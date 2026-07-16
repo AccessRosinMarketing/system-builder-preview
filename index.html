@@ -1,21 +1,1496 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-  <title>Access Rosin System Builder</title>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Access Rosin — Build Your System</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Oswald:wght@400;500;600;700&display=swap" rel="stylesheet">
   <style>
-    body { font-family: sans-serif; background: #0a0a0a; color: #fff; text-align: center; padding: 60px 20px; }
-    h1 { color: #D4AF37; }
-    a { color: #D4AF37; }
-    .btn { display: inline-block; padding: 14px 28px; background: #D4AF37; color: #0a0a0a; text-decoration: none; border-radius: 8px; font-weight: bold; margin: 10px; }
-    .btn:hover { background: #F0D878; }
+    :root {
+      --gold: #D4AF37;
+      --gold-light: #F0D878;
+      --gold-dark: #B8960C;
+      --black: #0A0A0A;
+      --black-soft: #111111;
+      --black-card: #181818;
+      --gray-100: #F5F5F5;
+      --gray-200: #E5E5E5;
+      --gray-300: #D4D4D4;
+      --gray-400: #A3A3A3;
+      --gray-500: #737373;
+      --gray-600: #525252;
+      --gray-700: #404040;
+      --gray-800: #262626;
+      --success: #22C55E;
+      --danger: #EF4444;
+      --radius: 12px;
+      --radius-sm: 8px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Inter', sans-serif;
+      background: var(--black);
+      color: var(--gray-100);
+      line-height: 1.5;
+      min-height: 100vh;
+    }
+
+    /* Header */
+    .header {
+      background: linear-gradient(180deg, rgba(0,0,0,0.9) 0%, rgba(10,10,10,0.95) 100%);
+      border-bottom: 1px solid var(--gray-800);
+      padding: 16px 24px;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      backdrop-filter: blur(10px);
+    }
+    .header-inner {
+      max-width: 1400px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .logo {
+      font-family: 'Oswald', sans-serif;
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: var(--gold);
+      letter-spacing: 1px;
+      text-transform: uppercase;
+    }
+    .logo span { color: var(--gray-100); }
+    .header-total {
+      text-align: right;
+    }
+    .header-total-label {
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+      color: var(--gray-500);
+    }
+    .header-total-price {
+      font-family: 'Oswald', sans-serif;
+      font-size: 1.6rem;
+      color: var(--gold);
+      line-height: 1.1;
+    }
+
+    /* Progress Bar */
+    .progress-wrap {
+      background: var(--black-soft);
+      border-bottom: 1px solid var(--gray-800);
+      padding: 20px 24px;
+    }
+    .progress-inner {
+      max-width: 1400px;
+      margin: 0 auto;
+      display: flex;
+      gap: 8px;
+      align-items: center;
+    }
+    .progress-step {
+      flex: 1;
+      text-align: center;
+      padding: 10px 8px;
+      border-radius: var(--radius-sm);
+      font-size: 0.78rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      color: var(--gray-600);
+      background: var(--black-card);
+      border: 1px solid var(--gray-800);
+      cursor: pointer;
+      transition: all 0.3s ease;
+      position: relative;
+      white-space: nowrap;
+    }
+    .progress-step.active {
+      background: var(--gold);
+      color: var(--black);
+      border-color: var(--gold);
+    }
+    .progress-step.completed {
+      background: var(--black-card);
+      color: var(--gold);
+      border-color: var(--gold-dark);
+    }
+    .progress-step.completed::after {
+      content: "\2713";
+      margin-left: 6px;
+      font-weight: 700;
+    }
+
+    /* Main */
+    .main {
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 32px 24px 80px;
+    }
+
+    /* Section Title */
+    .section-title {
+      font-family: 'Oswald', sans-serif;
+      font-size: 2rem;
+      font-weight: 700;
+      margin-bottom: 8px;
+      color: var(--gray-100);
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+    .section-subtitle {
+      color: var(--gray-500);
+      font-size: 0.95rem;
+      margin-bottom: 28px;
+      max-width: 600px;
+    }
+
+    /* Cards Grid */
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 20px;
+      margin-bottom: 32px;
+    }
+    .product-card {
+      background: var(--black-card);
+      border: 2px solid var(--gray-800);
+      border-radius: var(--radius);
+      padding: 24px;
+      cursor: pointer;
+      transition: all 0.25s ease;
+      position: relative;
+      overflow: hidden;
+    }
+    .product-card:hover {
+      border-color: var(--gray-700);
+      transform: translateY(-3px);
+      box-shadow: 0 12px 40px rgba(0,0,0,0.4);
+    }
+    .product-card.selected {
+      border-color: var(--gold);
+      box-shadow: 0 0 0 1px var(--gold), 0 12px 40px rgba(212,175,55,0.12);
+    }
+    .product-card.selected::before {
+      content: "SELECTED";
+      position: absolute;
+      top: 14px;
+      right: -34px;
+      background: var(--gold);
+      color: var(--black);
+      font-size: 0.6rem;
+      font-weight: 800;
+      letter-spacing: 1px;
+      padding: 4px 36px;
+      transform: rotate(45deg);
+    }
+    .card-badge {
+      display: inline-block;
+      background: var(--gray-800);
+      color: var(--gray-300);
+      font-size: 0.65rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      padding: 4px 10px;
+      border-radius: 20px;
+      margin-bottom: 12px;
+    }
+    .card-badge.recommended {
+      background: var(--gold);
+      color: var(--black);
+    }
+    .card-name {
+      font-family: 'Oswald', sans-serif;
+      font-size: 1.3rem;
+      font-weight: 600;
+      margin-bottom: 6px;
+      color: var(--gray-100);
+    }
+    .card-desc {
+      font-size: 0.82rem;
+      color: var(--gray-500);
+      margin-bottom: 14px;
+      line-height: 1.5;
+    }
+    .card-specs {
+      list-style: none;
+      margin-bottom: 16px;
+    }
+    .card-specs li {
+      font-size: 0.78rem;
+      color: var(--gray-400);
+      padding: 3px 0;
+      display: flex;
+      align-items: baseline;
+      gap: 8px;
+    }
+    .card-specs li::before {
+      content: "\2022";
+      color: var(--gold);
+      font-size: 1rem;
+      line-height: 0;
+    }
+    .card-price {
+      font-family: 'Oswald', sans-serif;
+      font-size: 1.5rem;
+      color: var(--gold);
+      margin-top: auto;
+    }
+    .card-price .compare {
+      font-size: 0.9rem;
+      color: var(--gray-600);
+      text-decoration: line-through;
+      margin-left: 8px;
+    }
+
+    /* Skip / None option */
+    .skip-card {
+      background: transparent;
+      border: 2px dashed var(--gray-700);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      min-height: 200px;
+    }
+    .skip-card:hover {
+      border-color: var(--gray-500);
+    }
+    .skip-card.selected {
+      border-style: solid;
+      border-color: var(--gold);
+      background: rgba(212,175,55,0.05);
+    }
+    .skip-card .skip-icon {
+      font-size: 2rem;
+      margin-bottom: 10px;
+      opacity: 0.5;
+    }
+    .skip-card .skip-text {
+      font-size: 0.85rem;
+      color: var(--gray-500);
+    }
+
+    /* Quantity Controls for consumables */
+    .qty-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-top: 12px;
+    }
+    .qty-btn {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      border: 1px solid var(--gray-700);
+      background: var(--black-soft);
+      color: var(--gray-300);
+      font-size: 1rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.2s;
+    }
+    .qty-btn:hover {
+      border-color: var(--gold);
+      color: var(--gold);
+    }
+    .qty-value {
+      font-family: 'Oswald', sans-serif;
+      font-size: 1.1rem;
+      min-width: 30px;
+      text-align: center;
+    }
+    .qty-subtotal {
+      margin-left: auto;
+      font-family: 'Oswald', sans-serif;
+      color: var(--gold);
+      font-size: 1.1rem;
+    }
+
+    /* Navigation Buttons */
+    .nav-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 40px;
+      padding-top: 24px;
+      border-top: 1px solid var(--gray-800);
+    }
+    .btn {
+      padding: 14px 32px;
+      border-radius: var(--radius-sm);
+      font-family: 'Inter', sans-serif;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s;
+      border: none;
+      letter-spacing: 0.3px;
+    }
+    .btn-outline {
+      background: transparent;
+      color: var(--gray-400);
+      border: 1px solid var(--gray-700);
+    }
+    .btn-outline:hover {
+      border-color: var(--gray-500);
+      color: var(--gray-200);
+    }
+    .btn-primary {
+      background: var(--gold);
+      color: var(--black);
+      box-shadow: 0 4px 20px rgba(212,175,55,0.25);
+    }
+    .btn-primary:hover {
+      background: var(--gold-light);
+      transform: translateY(-1px);
+      box-shadow: 0 6px 28px rgba(212,175,55,0.35);
+    }
+    .btn-primary:disabled {
+      opacity: 0.4;
+      cursor: not-allowed;
+      transform: none;
+    }
+    .btn-lg { padding: 16px 40px; font-size: 1rem; }
+
+    /* Step containers */
+    .step-panel { display: none; animation: fadeIn 0.35s ease; }
+    .step-panel.active { display: block; }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Review Panel */
+    .review-grid {
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 28px;
+    }
+    @media (max-width: 900px) {
+      .review-grid { grid-template-columns: 1fr; }
+      .cards-grid { grid-template-columns: 1fr; }
+    }
+    .review-list {
+      background: var(--black-card);
+      border-radius: var(--radius);
+      border: 1px solid var(--gray-800);
+      overflow: hidden;
+    }
+    .review-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 16px 20px;
+      border-bottom: 1px solid var(--gray-800);
+    }
+    .review-item:last-child { border-bottom: none; }
+    .review-item.empty {
+      color: var(--gray-600);
+      font-style: italic;
+    }
+    .review-item-name { font-weight: 500; font-size: 0.9rem; }
+    .review-item-qty { color: var(--gray-500); font-size: 0.8rem; margin-left: 6px; }
+    .review-item-price { font-family: 'Oswald', sans-serif; color: var(--gold); }
+
+    .review-total-box {
+      background: var(--black-card);
+      border-radius: var(--radius);
+      border: 1px solid var(--gray-800);
+      padding: 24px;
+    }
+    .review-total-row {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 10px;
+      font-size: 0.9rem;
+    }
+    .review-total-row.grand {
+      font-family: 'Oswald', sans-serif;
+      font-size: 1.6rem;
+      color: var(--gold);
+      margin-top: 14px;
+      padding-top: 14px;
+      border-top: 2px solid var(--gray-800);
+    }
+
+    /* Financing Calculator */
+    .finance-section {
+      margin-top: 28px;
+      background: var(--black-card);
+      border-radius: var(--radius);
+      border: 1px solid var(--gray-800);
+      padding: 24px;
+    }
+    .finance-title {
+      font-family: 'Oswald', sans-serif;
+      font-size: 1.2rem;
+      margin-bottom: 16px;
+      text-transform: uppercase;
+    }
+    .finance-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 16px;
+      margin-bottom: 20px;
+    }
+    .field-group label {
+      display: block;
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: var(--gray-500);
+      margin-bottom: 6px;
+    }
+    .field-group select,
+    .field-group input[type="range"] {
+      width: 100%;
+      background: var(--black-soft);
+      border: 1px solid var(--gray-700);
+      border-radius: var(--radius-sm);
+      padding: 10px 12px;
+      color: var(--gray-100);
+      font-size: 0.9rem;
+    }
+    .range-value {
+      font-family: 'Oswald', sans-serif;
+      color: var(--gold);
+      font-size: 1.1rem;
+      margin-top: 4px;
+    }
+    input[type="range"] {
+      -webkit-appearance: none;
+      height: 6px;
+      background: var(--gray-700);
+      border-radius: 3px;
+      outline: none;
+      padding: 0;
+    }
+    input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      background: var(--gold);
+      cursor: pointer;
+      border: 3px solid var(--black);
+      box-shadow: 0 0 0 2px var(--gold-dark);
+    }
+    .finance-result {
+      background: var(--black-soft);
+      border-radius: var(--radius-sm);
+      padding: 20px;
+      text-align: center;
+    }
+    .finance-result-label {
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+      color: var(--gray-500);
+    }
+    .finance-result-value {
+      font-family: 'Oswald', sans-serif;
+      font-size: 2.2rem;
+      color: var(--gold);
+      margin: 6px 0;
+    }
+    .finance-result-detail {
+      font-size: 0.82rem;
+      color: var(--gray-500);
+    }
+
+    /* Print / Quote */
+    .quote-actions {
+      display: flex;
+      gap: 12px;
+      margin-top: 24px;
+      flex-wrap: wrap;
+    }
+
+    /* Hidden print styles */
+    @media print {
+      .header, .progress-wrap, .nav-bar, .btn { display: none !important; }
+      body { background: white; color: black; }
+      .main { max-width: 100%; padding: 0; }
+      .review-grid { grid-template-columns: 1fr; }
+      .review-list, .review-total-box { border: 1px solid #ccc; }
+    }
+
+    /* Animations */
+    .pulse-gold {
+      animation: pulseGold 2s infinite;
+    }
+    @keyframes pulseGold {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(212,175,55,0.2); }
+      50% { box-shadow: 0 0 0 8px rgba(212,175,55,0); }
+    }
+
+    /* Info tooltip */
+    .info-tip {
+      display: inline-block;
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      background: var(--gray-700);
+      color: var(--gray-400);
+      font-size: 0.65rem;
+      text-align: center;
+      line-height: 16px;
+      margin-left: 6px;
+      cursor: help;
+      position: relative;
+    }
+    .info-tip:hover::after {
+      content: attr(data-tip);
+      position: absolute;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: var(--black-soft);
+      border: 1px solid var(--gray-700);
+      padding: 8px 12px;
+      border-radius: var(--radius-sm);
+      font-size: 0.75rem;
+      color: var(--gray-300);
+      white-space: nowrap;
+      z-index: 10;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.5);
+    }
+
+    /* 3D Viewer */
+    .viewer-modal {
+      display: none;
+      position: fixed;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      background: rgba(10,10,10,0.97);
+      z-index: 1000;
+    }
+    .viewer-close {
+      position: absolute;
+      top: 20px; right: 20px;
+      z-index: 1002;
+      background: var(--black-card);
+      border: 1px solid var(--gold);
+      color: var(--gold);
+      padding: 10px 20px;
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+      font-weight: 600;
+      font-family: 'Inter', sans-serif;
+      font-size: 0.85rem;
+      transition: all 0.2s;
+    }
+    .viewer-close:hover {
+      background: var(--gold);
+      color: var(--black);
+    }
+    .viewer-loading {
+      position: absolute;
+      top: 50%; left: 50%;
+      transform: translate(-50%, -50%);
+      text-align: center;
+      z-index: 1001;
+    }
+    .viewer-loading-text {
+      font-family: 'Oswald', sans-serif;
+      font-size: 1.4rem;
+      color: var(--gold);
+      margin-bottom: 16px;
+    }
+    .viewer-progress-bar {
+      width: 240px;
+      height: 4px;
+      background: var(--gray-800);
+      border-radius: 2px;
+      overflow: hidden;
+      margin: 0 auto;
+    }
+    .viewer-progress-fill {
+      height: 100%;
+      background: var(--gold);
+      width: 0%;
+      transition: width 0.3s ease;
+    }
+    .viewer-info {
+      position: absolute;
+      bottom: 30px; left: 30px;
+      z-index: 1001;
+      background: rgba(24,24,24,0.92);
+      padding: 16px 20px;
+      border-radius: var(--radius);
+      border: 1px solid var(--gray-800);
+      backdrop-filter: blur(8px);
+    }
+    .viewer-info-name {
+      font-family: 'Oswald', sans-serif;
+      font-size: 1.2rem;
+      color: var(--gold);
+    }
+    .viewer-info-hint {
+      font-size: 0.8rem;
+      color: var(--gray-500);
+      margin-top: 4px;
+    }
+    .btn-3d {
+      display: inline-block;
+      margin-top: 12px;
+      padding: 8px 16px;
+      background: transparent;
+      border: 1px solid var(--gold-dark);
+      color: var(--gold);
+      border-radius: var(--radius-sm);
+      font-size: 0.78rem;
+      font-weight: 600;
+      cursor: pointer;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      transition: all 0.2s;
+    }
+    .btn-3d:hover {
+      background: var(--gold);
+      color: var(--black);
+    }
+    .viewer-modal canvas {
+      display: block;
+      width: 100% !important;
+      height: 100% !important;
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      background: var(--black-card);
+      border: 1px solid var(--gold-dark);
+      color: var(--gold);
+      padding: 14px 24px;
+      border-radius: var(--radius-sm);
+      font-weight: 600;
+      font-size: 0.9rem;
+      transform: translateY(100px);
+      opacity: 0;
+      transition: all 0.4s ease;
+      z-index: 200;
+    }
+    .toast.show {
+      transform: translateY(0);
+      opacity: 1;
+    }
   </style>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/loaders/GLTFLoader.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
 </head>
 <body>
-  <h1>Access Rosin System Builder</h1>
-  <p>Upload the HTML + GLB files to this repo to see the live preview.</p>
-  <p><a class="btn" href="https://github.com/AccessRosinMarketing/system-builder-preview/upload/main">Upload Files</a></p>
-  <p>After uploading, visit:<br><code>https://accessrosinmarketing.github.io/system-builder-preview/</code></p>
+
+  <!-- Header -->
+  <header class="header">
+    <div class="header-inner">
+      <div class="logo">Access <span>Rosin</span></div>
+      <div class="header-total">
+        <div class="header-total-label">System Total</div>
+        <div class="header-total-price" id="headerTotal">$0</div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Progress -->
+  <div class="progress-wrap">
+    <div class="progress-inner">
+      <div class="progress-step active" data-step="0" onclick="goToStep(0)">1. Press</div>
+      <div class="progress-step" data-step="1" onclick="goToStep(1)">2. Wash System</div>
+      <div class="progress-step" data-step="2" onclick="goToStep(2)">3. Chill & Collect</div>
+      <div class="progress-step" data-step="3" onclick="goToStep(3)">4. Consumables</div>
+      <div class="progress-step" data-step="4" onclick="goToStep(4)">5. Review & Quote</div>
+    </div>
+  </div>
+
+  <!-- Main -->
+  <main class="main">
+
+    <!-- STEP 1: PRESS -->
+    <div class="step-panel active" id="step-0">
+      <h2 class="section-title">Step 1: Choose Your Press</h2>
+      <p class="section-subtitle">Select the rosin press that matches your production goals. All presses include Flow Control Technology&reg;.</p>
+      <div class="cards-grid" id="pressGrid"></div>
+    </div>
+
+    <!-- STEP 2: WASH SYSTEM -->
+    <div class="step-panel" id="step-1">
+      <h2 class="section-title">Step 2: Choose Your Wash System</h2>
+      <p class="section-subtitle">Our Smart Agitation Systems eliminate wash bags and ice with built-in CIP automation.</p>
+      <div class="cards-grid" id="washGrid"></div>
+    </div>
+
+    <!-- STEP 3: CHILL & COLLECT -->
+    <div class="step-panel" id="step-2">
+      <h2 class="section-title">Step 3: Chill & Collection</h2>
+      <p class="section-subtitle">Add cooling and downstream collection to complete your extraction line.</p>
+      <div class="cards-grid" id="chillGrid"></div>
+    </div>
+
+    <!-- STEP 4: CONSUMABLES -->
+    <div class="step-panel" id="step-3">
+      <h2 class="section-title">Step 4: Stock Up</h2>
+      <p class="section-subtitle">Add bags, parchment, and wash consumables to your system.</p>
+      <div class="cards-grid" id="consumablesGrid"></div>
+    </div>
+
+    <!-- STEP 5: REVIEW -->
+    <div class="step-panel" id="step-4">
+      <h2 class="section-title">Your System Summary</h2>
+      <p class="section-subtitle">Review your configuration, explore financing, and request a formal quote.</p>
+
+      <div class="review-grid">
+        <div>
+          <div class="review-list" id="reviewList"></div>
+        </div>
+
+        <div>
+          <div class="review-total-box">
+            <div class="review-total-row">
+              <span>Subtotal</span>
+              <span id="reviewSubtotal">$0</span>
+            </div>
+            <div class="review-total-row">
+              <span>Estimated Shipping</span>
+              <span id="reviewShipping">Calculated at checkout</span>
+            </div>
+            <div class="review-total-row">
+              <span>Tax</span>
+              <span id="reviewTax">Calculated at checkout</span>
+            </div>
+            <div class="review-total-row grand">
+              <span>System Total</span>
+              <span id="reviewGrand">$0</span>
+            </div>
+          </div>
+
+          <!-- Financing -->
+          <div class="finance-section">
+            <div class="finance-title">Equipment Financing Calculator</div>
+            <div class="finance-grid">
+              <div class="field-group">
+                <label>Loan Amount</label>
+                <select id="finLoanAmount">
+                  <option value="custom">Use System Total</option>
+                </select>
+              </div>
+              <div class="field-group">
+                <label>Down Payment</label>
+                <input type="range" id="finDownPayment" min="20000" max="100000" step="1000" value="30000">
+                <div class="range-value" id="finDownDisplay">$30,000</div>
+              </div>
+              <div class="field-group">
+                <label>Term</label>
+                <select id="finTerm">
+                  <option value="3">3 months @ 1%</option>
+                  <option value="6">6 months @ 5%</option>
+                  <option value="12" selected>12 months @ 9%</option>
+                  <option value="18">18 months @ 18%</option>
+                  <option value="24">24 months @ 22%</option>
+                </select>
+              </div>
+            </div>
+            <div class="finance-result">
+              <div class="finance-result-label">Estimated Monthly Payment</div>
+              <div class="finance-result-value" id="finMonthly">$0</div>
+              <div class="finance-result-detail" id="finDetail">Based on selected terms</div>
+            </div>
+          </div>
+
+          <div class="quote-actions">
+            <button class="btn btn-primary btn-lg" onclick="printQuote()">Print Quote</button>
+            <button class="btn btn-outline" onclick="copyQuote()">Copy Summary</button>
+            <button class="btn btn-outline" onclick="emailQuote()">Email Quote</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Navigation -->
+    <div class="nav-bar">
+      <button class="btn btn-outline" id="prevBtn" onclick="prevStep()" style="visibility:hidden">Back</button>
+      <button class="btn btn-primary btn-lg" id="nextBtn" onclick="nextStep()">Continue</button>
+    </div>
+  </main>
+
+  <!-- 3D Viewer Modal -->
+  <div class="viewer-modal" id="viewerModal">
+    <button class="viewer-close" onclick="closeViewer()">Close ✕</button>
+    <div class="viewer-loading" id="viewerLoading">
+      <div class="viewer-loading-text">Loading 3D Model</div>
+      <div class="viewer-progress-bar">
+        <div class="viewer-progress-fill" id="viewerProgress"></div>
+      </div>
+      <div style="font-size:0.75rem;color:var(--gray-600);margin-top:10px;">Large files may take 15–30 seconds on first load</div>
+    </div>
+    <div class="viewer-info" id="viewerInfo" style="display:none;">
+      <div class="viewer-info-name" id="viewerProductName"></div>
+      <div class="viewer-info-hint">Click & drag to rotate • Scroll to zoom • Right-click to pan</div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    // ===================== DATA =====================
+    const PRESSES = [
+      {
+        id: 's2-fluid',
+        name: 'S2 FLUID',
+        price: 3995,
+        desc: 'Entry-level precision rosin press with patented Flow Control Technology. Perfect for boutique operations.',
+        specs: ['12" x 12" Heat Plates', '100 Ton Cylinder', '4" Touch Screen', '110V Single Phase', '428 lbs'],
+        badge: 'Entry'
+      },
+      {
+        id: 's3-air',
+        name: 'S3 AIR',
+        price: 11995,
+        desc: 'Pneumatic rosin press with air compressor compatibility for consistent automated pressing.',
+        specs: ['Pneumatic Operation', 'Flow Control Technology', 'Touch Screen Control', '+Compressor Option', 'Industrial Build'],
+        badge: 'Popular'
+      },
+      {
+        id: 'kwad-feel',
+        name: 'KW\u00c4D FEEL',
+        price: 19999,
+        desc: 'Hand-pump multi-bag rosin press with 100-ton hydraulic cylinder and directional flow.',
+        specs: ['100 Ton Hydraulic', 'Multi-Bag Capacity', 'Directional Flow', '0-2500 psi Control', '12" x 12" Plates'],
+        badge: 'Advanced'
+      },
+      {
+        id: 'kwad-pro',
+        name: 'KW\u00c4D PRO',
+        price: 34999,
+        desc: 'The flagship rosin machine with full automation, touch screen recipes, and bulk production capability.',
+        specs: ['Full Automation', 'Recipe Programming', 'Post-Melt Separation', 'Bulk Production', 'Flow Control Tech'],
+        badge: 'Flagship'
+      }
+    ];
+
+    const WASH_SYSTEMS = [
+      {
+        id: 'wes-50',
+        name: 'WES 50 Gallon',
+        price: 63723,
+        desc: 'Compact smart agitation for mid-sized operations. 50 lb WPFF per wash, 150 lbs/day.',
+        specs: ['50 lb WPFF / Wash', '150 lbs / 8 Hours', '100 Gallon Vessel', '316 Stainless Steel', '1300 lbs Footprint'],
+        badge: 'Compact'
+      },
+      {
+        id: 'wes-85',
+        name: 'WES 85 Gallon',
+        price: 105829,
+        desc: 'Mid-scale automated wash system. 70 lb WPFF per wash, 240 lbs/day throughput.',
+        specs: ['70 lb WPFF / Wash', '240 lbs / 8 Hours', '150 Gallon Vessel', '7" Touch Screen', '1400 lbs'],
+        badge: 'Mid-Scale'
+      },
+      {
+        id: 'wes-132',
+        name: 'WES 132 Gallon',
+        price: 148099,
+        desc: 'Industrial-scale extraction. 105 lb WPFF per wash, 500 lbs/day with full automation.',
+        specs: ['105 lb WPFF / Wash', '500 lbs / 8 Hours', '185 Gallon Vessel', 'CIP Built-In', '1500 lbs'],
+        badge: 'Industrial'
+      }
+    ];
+
+    const CHILL_OPTIONS = [
+      {
+        id: 'chiller-10hp',
+        name: 'AR Freeze Glycol Chiller — 10HP',
+        price: 16379,
+        desc: 'Industrial glycol chiller designed for continuous cold water supply to your WES system.',
+        specs: ['10 Horsepower', 'Glycol Cooling', '3P 60Hz', 'Stainless Build', 'Precision Temp Control'],
+        category: 'chiller'
+      },
+      {
+        id: 'cold-tank-185',
+        name: 'Cold Water Transfer Tank — 185 Gal',
+        price: 21760,
+        desc: 'High-capacity cold water reservoir for maintaining extraction temperatures.',
+        specs: ['185 Gallon Capacity', 'Stainless Steel', 'WES 132 Compatible', 'Insulated', 'Easy Maintenance'],
+        category: 'chiller'
+      },
+      {
+        id: 'sieve-vibration',
+        name: 'Sieve Tank + Vibration',
+        price: 11995,
+        desc: 'Vibrating sieve station with false bottom filter plate for automated hash collection.',
+        specs: ['30" Diameter', 'False Bottom Filter', 'Vibration Motor', '2" Drain Valve', 'Custom Bag Fit'],
+        category: 'collection'
+      },
+      {
+        id: 'clarifier-tank',
+        name: 'Clarifier Tank',
+        price: 3675,
+        desc: 'Secondary sieve collection with 2" drain and false bottom for clarifier/waterfall style.',
+        specs: ['Secondary Collection', '2" Drain Valve', 'False Bottom Plate', 'Clarifier Style', 'Waterfall Ready'],
+        category: 'collection'
+      },
+      {
+        id: 'heat-exchanger',
+        name: 'Heat Exchanger — 5m\u00b2',
+        price: 9300,
+        desc: '5 square meter heat exchanger for optimal temperature management in your extraction loop.',
+        specs: ['5m\u00b2 Surface Area', 'Stainless Steel', 'Efficient Transfer', 'WES Compatible', 'Industrial Grade'],
+        category: 'collection'
+      },
+      {
+        id: 'waste-cart-50',
+        name: 'Waste Collection Cart — 50/85',
+        price: 4500,
+        desc: 'Stainless steel waste cart with casters and 45\u00b0 scoop angle for WES 50/85.',
+        specs: ['Stainless Steel', 'Locking Casters', '45\u00b0 Scoop Angle', 'WES 50/85 Fit', 'Easy Maneuver'],
+        category: 'collection'
+      },
+      {
+        id: 'waste-cart-132',
+        name: 'Waste Collection Cart — 132',
+        price: 6500,
+        desc: 'Oversized stainless waste cart designed for the WES 132 system.',
+        specs: ['Heavy Duty', 'Locking Casters', '45\u00b0 Scoop Angle', 'WES 132 Fit', 'High Capacity'],
+        category: 'collection'
+      }
+    ];
+
+    const CONSUMABLES = [
+      {
+        id: 'rosin-bag-kwad',
+        name: 'KW\u00c4D Rosin Bags',
+        price: 62.50,
+        desc: 'Quadruple Directional Flow nylon silk screen bags. 20" square, double-bag capable.',
+        specs: ['5um to 220um Sizes', '200,000 psi Tested', 'Trapezoid Shape', 'No Blowouts', 'Patent Pending'],
+        unit: 'pack of 50'
+      },
+      {
+        id: 'parchment-sheets',
+        name: 'Parchment Sheets — 35lb',
+        price: 35.00,
+        desc: 'Flow Control Technology folded parchment. Directs rosin to center, FDA food-contact approved.',
+        specs: ['35lb Ultra Parchment', 'Folded Design', 'Heat Resistant', 'Grease Resistant', 'FDA Approved'],
+        unit: 'pack of 50'
+      },
+      {
+        id: 'parchment-pouches',
+        name: 'Parchment Pouches — 35lb',
+        price: 135.00,
+        desc: 'Pre-formed directional flow pouches. Withstands up to 100 tons of pressure.',
+        specs: ['Pre-Formed Pouches', '100-Ton Rated', 'Directional Flow', 'Vegetable Parchment', 'Bulk Ready'],
+        unit: 'pack of 100'
+      },
+      {
+        id: 'canvas-wash-bag',
+        name: 'Canvas Wash Bags',
+        price: 195.00,
+        desc: 'Black canvas walls with 30" mesh bottom. Collar with pull lock for tank security.',
+        specs: ['30" Diameter Bottom', 'Black Canvas Walls', 'Color Coded Tags', 'Pull Lock Collar', 'Multiple Microns'],
+        unit: 'each'
+      },
+      {
+        id: 'all-mesh-wash-bag',
+        name: 'All-Mesh Wash Bags',
+        price: 175.00,
+        desc: 'Full nylon silk-screen mesh bags. 30" diameter with color-coded selection tags.',
+        specs: ['Full Mesh Walls', '30" Diameter', 'Color Coded Tags', 'Pull Lock Collar', '25um to 220um'],
+        unit: 'each'
+      }
+    ];
+
+    // ===================== STATE =====================
+    let currentStep = 0;
+    const selections = {
+      press: null,
+      wash: null,
+      chill: {}, // id -> bool
+      consumables: {} // id -> qty
+    };
+
+    const MODEL_MAP = {
+      's2-fluid': 'https://accessrosinmarketing.github.io/system-builder-preview/assm_fluidxl_(s2_v6).glb',
+      'kwad-pro': 'https://accessrosinmarketing.github.io/system-builder-preview/assm_kwad_press_v11_(render).glb',
+      'kwad-feel': 'https://accessrosinmarketing.github.io/system-builder-preview/assm_kwad_press_v11_(render).glb',
+      'wes-132': 'https://accessrosinmarketing.github.io/system-builder-preview/assm_wes_system_132ag400gal_updated.glb'
+    };
+
+    const TOTAL_STEPS = 5;
+
+    // ===================== RENDERERS =====================
+    function formatMoney(n) {
+      return '$' + n.toLocaleString('en-US', { minimumFractionDigits: 0, maximumFractionDigits: 0 });
+    }
+
+    function renderCard(item, type, selected) {
+      const isSelected = selected;
+      const selClass = isSelected ? 'selected' : '';
+      const badgeClass = item.badge === 'Recommended' || item.badge === 'Popular' || item.badge === 'Flagship' ? 'recommended' : '';
+      return `
+        <div class="product-card ${selClass}" onclick="selectItem('${type}', '${item.id}')">
+          ${item.badge ? `<div class="card-badge ${badgeClass}">${item.badge}</div>` : ''}
+          <div class="card-name">${item.name}</div>
+          <div class="card-desc">${item.desc}</div>
+          <ul class="card-specs">
+            ${item.specs.map(s => `<li>${s}</li>`).join('')}
+          </ul>
+          <div class="card-price">${formatMoney(item.price)}</div>
+          ${MODEL_MAP[item.id] ? `<button class="btn-3d" data-m="${MODEL_MAP[item.id]}" data-n="${item.name}" onclick="event.stopPropagation(); loadModel(this.dataset.m, this.dataset.n)">View in 3D</button>` : ''}
+        </div>
+      `;
+    }
+
+    function renderConsumableCard(item) {
+      const qty = selections.consumables[item.id] || 0;
+      const subtotal = qty * item.price;
+      return `
+        <div class="product-card ${qty > 0 ? 'selected' : ''}" onclick="selectConsumable('${item.id}', 1)">
+          <div class="card-name">${item.name}</div>
+          <div class="card-desc">${item.desc}</div>
+          <ul class="card-specs">
+            ${item.specs.map(s => `<li>${s}</li>`).join('')}
+          </ul>
+          <div class="card-price">${formatMoney(item.price)} <span style="font-size:0.75rem;color:var(--gray-600)">/ ${item.unit}</span></div>
+          <div class="qty-row">
+            <button class="qty-btn" onclick="event.stopPropagation(); adjustQty('${item.id}', -1)">\u2212</button>
+            <span class="qty-value">${qty}</span>
+            <button class="qty-btn" onclick="event.stopPropagation(); adjustQty('${item.id}', 1)">+</button>
+            <span class="qty-subtotal">${qty > 0 ? formatMoney(subtotal) : ''}</span>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderPresses() {
+      const grid = document.getElementById('pressGrid');
+      grid.innerHTML = PRESSES.map(p => renderCard(p, 'press', selections.press === p.id)).join('');
+    }
+
+    function renderWash() {
+      const grid = document.getElementById('washGrid');
+      grid.innerHTML = WASH_SYSTEMS.map(w => renderCard(w, 'wash', selections.wash === w.id)).join('');
+    }
+
+    function renderChill() {
+      const grid = document.getElementById('chillGrid');
+      // Add a "skip" option
+      const skipCard = `
+        <div class="product-card skip-card ${Object.keys(selections.chill).length === 0 ? 'selected' : ''}" onclick="clearChill()">
+          <div class="skip-icon">\u23ED</div>
+          <div class="skip-text">Skip chilling & collection for now.<br>You can add these later.</div>
+        </div>
+      `;
+      grid.innerHTML = skipCard + CHILL_OPTIONS.map(c => renderCard(c, 'chill', !!selections.chill[c.id])).join('');
+    }
+
+    function renderConsumables() {
+      const grid = document.getElementById('consumablesGrid');
+      grid.innerHTML = CONSUMABLES.map(c => renderConsumableCard(c)).join('');
+    }
+
+    // ===================== SELECTION LOGIC =====================
+    function selectItem(type, id) {
+      if (type === 'press') {
+        selections.press = selections.press === id ? null : id;
+        renderPresses();
+      } else if (type === 'wash') {
+        selections.wash = selections.wash === id ? null : id;
+        renderWash();
+      } else if (type === 'chill') {
+        if (selections.chill[id]) {
+          delete selections.chill[id];
+        } else {
+          selections.chill[id] = true;
+        }
+        renderChill();
+      }
+      updateTotal();
+    }
+
+    function clearChill() {
+      selections.chill = {};
+      renderChill();
+      updateTotal();
+    }
+
+    function selectConsumable(id, delta) {
+      const current = selections.consumables[id] || 0;
+      selections.consumables[id] = Math.max(0, current + delta);
+      renderConsumables();
+      updateTotal();
+    }
+
+    function adjustQty(id, delta) {
+      const current = selections.consumables[id] || 0;
+      const next = Math.max(0, current + delta);
+      selections.consumables[id] = next;
+      renderConsumables();
+      updateTotal();
+    }
+
+    // ===================== TOTALS =====================
+    function calculateTotal() {
+      let total = 0;
+      if (selections.press) {
+        const press = PRESSES.find(p => p.id === selections.press);
+        if (press) total += press.price;
+      }
+      if (selections.wash) {
+        const wash = WASH_SYSTEMS.find(w => w.id === selections.wash);
+        if (wash) total += wash.price;
+      }
+      Object.keys(selections.chill).forEach(cid => {
+        const item = CHILL_OPTIONS.find(c => c.id === cid);
+        if (item) total += item.price;
+      });
+      Object.keys(selections.consumables).forEach(cid => {
+        const item = CONSUMABLES.find(c => c.id === cid);
+        const qty = selections.consumables[cid];
+        if (item && qty > 0) total += item.price * qty;
+      });
+      return total;
+    }
+
+    function updateTotal() {
+      const total = calculateTotal();
+      document.getElementById('headerTotal').textContent = formatMoney(total);
+    }
+
+    // ===================== STEP NAVIGATION =====================
+    function showStep(n) {
+      document.querySelectorAll('.step-panel').forEach((el, i) => {
+        el.classList.toggle('active', i === n);
+      });
+      document.querySelectorAll('.progress-step').forEach((el, i) => {
+        el.classList.remove('active', 'completed');
+        if (i < n) el.classList.add('completed');
+        if (i === n) el.classList.add('active');
+      });
+
+      document.getElementById('prevBtn').style.visibility = n === 0 ? 'hidden' : 'visible';
+      document.getElementById('nextBtn').textContent = n === TOTAL_STEPS - 1 ? 'Finish' : 'Continue';
+
+      currentStep = n;
+
+      if (n === 4) renderReview();
+    }
+
+    function nextStep() {
+      if (currentStep < TOTAL_STEPS - 1) {
+        showStep(currentStep + 1);
+      }
+    }
+
+    function prevStep() {
+      if (currentStep > 0) {
+        showStep(currentStep - 1);
+      }
+    }
+
+    function goToStep(n) {
+      if (n <= currentStep + 1) {
+        showStep(n);
+      }
+    }
+
+    // ===================== REVIEW =====================
+    function renderReview() {
+      const list = document.getElementById('reviewList');
+      const items = [];
+
+      if (selections.press) {
+        const p = PRESSES.find(x => x.id === selections.press);
+        items.push({ name: p.name, qty: 1, price: p.price });
+      }
+      if (selections.wash) {
+        const w = WASH_SYSTEMS.find(x => x.id === selections.wash);
+        items.push({ name: w.name, qty: 1, price: w.price });
+      }
+      Object.keys(selections.chill).forEach(cid => {
+        const c = CHILL_OPTIONS.find(x => x.id === cid);
+        items.push({ name: c.name, qty: 1, price: c.price });
+      });
+      Object.keys(selections.consumables).forEach(cid => {
+        const c = CONSUMABLES.find(x => x.id === cid);
+        const qty = selections.consumables[cid];
+        if (qty > 0) items.push({ name: c.name, qty: qty, price: c.price * qty });
+      });
+
+      if (items.length === 0) {
+        list.innerHTML = '<div class="review-item empty">No items selected yet. Go back and build your system.</div>';
+      } else {
+        list.innerHTML = items.map(it => `
+          <div class="review-item">
+            <div>
+              <span class="review-item-name">${it.name}</span>
+              ${it.qty > 1 ? `<span class="review-item-qty">x${it.qty}</span>` : ''}
+            </div>
+            <div class="review-item-price">${formatMoney(it.price)}</div>
+          </div>
+        `).join('');
+      }
+
+      const total = calculateTotal();
+      document.getElementById('reviewSubtotal').textContent = formatMoney(total);
+      document.getElementById('reviewGrand').textContent = formatMoney(total);
+
+      // Update financing loan options
+      const loanSelect = document.getElementById('finLoanAmount');
+      loanSelect.innerHTML = `<option value="custom">Use System Total (${formatMoney(total)})</option>`;
+      [63723, 105829, 148099, 166595, 232434].forEach(amt => {
+        loanSelect.innerHTML += `<option value="${amt}">${formatMoney(amt)}</option>`;
+      });
+      if (total > 0) loanSelect.value = 'custom';
+
+      updateFinancing();
+    }
+
+    // ===================== FINANCING =====================
+    function updateFinancing() {
+      const total = calculateTotal();
+      const loanSelect = document.getElementById('finLoanAmount');
+      let loanAmount = loanSelect.value === 'custom' ? total : parseFloat(loanSelect.value);
+      if (isNaN(loanAmount) || loanAmount <= 0) loanAmount = total;
+
+      const downPayment = parseInt(document.getElementById('finDownPayment').value);
+      document.getElementById('finDownDisplay').textContent = formatMoney(downPayment);
+
+      const principal = Math.max(0, loanAmount - downPayment);
+      const term = parseInt(document.getElementById('finTerm').value);
+      const rates = { 3: 0.01, 6: 0.05, 12: 0.09, 18: 0.18, 24: 0.22 };
+      const rate = rates[term] || 0.09;
+
+      // Simple interest amortization
+      const totalInterest = principal * rate;
+      const totalDue = principal + totalInterest;
+      const monthly = totalDue / term;
+
+      const monthlyEl = document.getElementById('finMonthly');
+      const detailEl = document.getElementById('finDetail');
+
+      if (principal <= 0) {
+        monthlyEl.textContent = '$0';
+        detailEl.textContent = 'Add items or reduce down payment to see payments.';
+      } else {
+        monthlyEl.textContent = formatMoney(monthly);
+        detailEl.textContent = `${term} months @ ${(rate * 100).toFixed(0)}% | Principal: ${formatMoney(principal)} | Total Interest: ${formatMoney(totalInterest)}`;
+      }
+    }
+
+    document.getElementById('finLoanAmount').addEventListener('change', updateFinancing);
+    document.getElementById('finDownPayment').addEventListener('input', updateFinancing);
+    document.getElementById('finTerm').addEventListener('change', updateFinancing);
+
+    // ===================== QUOTE ACTIONS =====================
+    function buildQuoteText() {
+      const total = calculateTotal();
+      let text = `ACCESS ROSIN — SYSTEM QUOTE\n`;
+      text += `Generated: ${new Date().toLocaleString()}\n`;
+      text += `${'='.repeat(50)}\n\n`;
+
+      const sections = [];
+      if (selections.press) {
+        const p = PRESSES.find(x => x.id === selections.press);
+        sections.push(`PRESS\n  ${p.name} — ${formatMoney(p.price)}`);
+      }
+      if (selections.wash) {
+        const w = WASH_SYSTEMS.find(x => x.id === selections.wash);
+        sections.push(`WASH SYSTEM\n  ${w.name} — ${formatMoney(w.price)}`);
+      }
+      const chillItems = Object.keys(selections.chill).map(cid => {
+        const c = CHILL_OPTIONS.find(x => x.id === cid);
+        return `  ${c.name} — ${formatMoney(c.price)}`;
+      });
+      if (chillItems.length) sections.push(`CHILL & COLLECTION\n${chillItems.join('\n')}`);
+
+      const consItems = Object.keys(selections.consumables).map(cid => {
+        const c = CONSUMABLES.find(x => x.id === cid);
+        const qty = selections.consumables[cid];
+        if (qty > 0) return `  ${c.name} x${qty} — ${formatMoney(c.price * qty)}`;
+        return null;
+      }).filter(Boolean);
+      if (consItems.length) sections.push(`CONSUMABLES\n${consItems.join('\n')}`);
+
+      text += sections.join('\n\n');
+      text += `\n\n${'='.repeat(50)}\n`;
+      text += `SYSTEM TOTAL: ${formatMoney(total)}\n`;
+      text += `\nAll prices USD. Shipping and tax calculated at checkout.\n`;
+      text += `2 Year Limited Warranty on all Access Rosin equipment.\n`;
+      text += `Contact: sales@accessrosin.com | (833) 762-7746\n`;
+      return text;
+    }
+
+    function printQuote() {
+      window.print();
+    }
+
+    function copyQuote() {
+      const text = buildQuoteText();
+      navigator.clipboard.writeText(text).then(() => {
+        showToast('Quote copied to clipboard');
+      }).catch(() => {
+        showToast('Could not copy. Please print instead.');
+      });
+    }
+
+    function emailQuote() {
+      const total = calculateTotal();
+      const subject = encodeURIComponent(`Access Rosin System Quote — ${formatMoney(total)}`);
+      const body = encodeURIComponent(buildQuoteText());
+      window.open(`mailto:sales@accessrosin.com?subject=${subject}&body=${body}`);
+    }
+
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      toast.textContent = msg;
+      toast.classList.add('show');
+      setTimeout(() => toast.classList.remove('show'), 3000);
+    }
+
+    // ===================== 3D VIEWER =====================
+    let viewerScene, viewerCamera, viewerRenderer, viewerControls, viewerModel, viewerAnimId;
+
+    function initViewer() {
+      const modal = document.getElementById('viewerModal');
+      viewerScene = new THREE.Scene();
+      viewerScene.background = new THREE.Color(0x0a0a0a);
+
+      viewerCamera = new THREE.PerspectiveCamera(45, window.innerWidth / window.innerHeight, 0.1, 1000);
+      viewerCamera.position.set(4, 3, 4);
+
+      viewerRenderer = new THREE.WebGLRenderer({ antialias: true });
+      viewerRenderer.setSize(window.innerWidth, window.innerHeight);
+      viewerRenderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+      viewerRenderer.toneMapping = THREE.ACESFilmicToneMapping;
+      viewerRenderer.toneMappingExposure = 1.2;
+      viewerRenderer.shadowMap.enabled = true;
+      modal.appendChild(viewerRenderer.domElement);
+
+      viewerControls = new THREE.OrbitControls(viewerCamera, viewerRenderer.domElement);
+      viewerControls.enableDamping = true;
+      viewerControls.dampingFactor = 0.05;
+      viewerControls.minDistance = 1;
+      viewerControls.maxDistance = 12;
+
+      const ambientLight = new THREE.AmbientLight(0xffffff, 0.5);
+      viewerScene.add(ambientLight);
+
+      const keyLight = new THREE.DirectionalLight(0xffffff, 1.0);
+      keyLight.position.set(5, 8, 5);
+      keyLight.castShadow = true;
+      viewerScene.add(keyLight);
+
+      const fillLight = new THREE.DirectionalLight(0xd4af37, 0.25);
+      fillLight.position.set(-5, 4, -5);
+      viewerScene.add(fillLight);
+
+      const rimLight = new THREE.DirectionalLight(0xffffff, 0.4);
+      rimLight.position.set(0, 6, -6);
+      viewerScene.add(rimLight);
+
+      const gridHelper = new THREE.GridHelper(12, 12, 0x333333, 0x1a1a1a);
+      gridHelper.position.y = -0.6;
+      viewerScene.add(gridHelper);
+
+      animateViewer();
+    }
+
+    function animateViewer() {
+      viewerAnimId = requestAnimationFrame(animateViewer);
+      if (viewerControls) viewerControls.update();
+      if (viewerModel && viewerModel.userData.autoRotate) {
+        viewerModel.rotation.y += 0.003;
+      }
+      if (viewerRenderer && viewerScene && viewerCamera) {
+        viewerRenderer.render(viewerScene, viewerCamera);
+      }
+    }
+
+    function loadModel(path, productName) {
+      document.getElementById('viewerModal').style.display = 'block';
+      document.getElementById('viewerLoading').style.display = 'block';
+      document.getElementById('viewerProgress').style.width = '0%';
+      document.getElementById('viewerInfo').style.display = 'none';
+      document.getElementById('viewerProductName').textContent = productName;
+
+      if (!viewerRenderer) initViewer();
+
+      if (viewerModel) {
+        viewerScene.remove(viewerModel);
+        viewerModel = null;
+      }
+
+      const loader = new THREE.GLTFLoader();
+      loader.load(
+        path,
+        function(gltf) {
+          viewerModel = gltf.scene;
+
+          const box = new THREE.Box3().setFromObject(viewerModel);
+          const center = box.getCenter(new THREE.Vector3());
+          const size = box.getSize(new THREE.Vector3());
+          const maxDim = Math.max(size.x, size.y, size.z);
+          const scale = 2.5 / maxDim;
+          viewerModel.scale.setScalar(scale);
+          viewerModel.position.sub(center.clone().multiplyScalar(scale));
+          viewerModel.position.y += 0.5;
+          viewerModel.userData.autoRotate = true;
+
+          viewerScene.add(viewerModel);
+          document.getElementById('viewerLoading').style.display = 'none';
+          document.getElementById('viewerInfo').style.display = 'block';
+        },
+        function(progress) {
+          const pct = progress.total > 0 ? (progress.loaded / progress.total * 100).toFixed(0) : 0;
+          document.getElementById('viewerProgress').style.width = pct + '%';
+        },
+        function(error) {
+          console.error(error);
+          document.getElementById('viewerLoading').innerHTML = `
+            <div style="color:var(--danger);max-width:420px;padding:0 20px;">
+              <div style="font-family:Oswald;font-size:1.3rem;margin-bottom:10px;">Unable to Load 3D Model</div>
+              <div style="font-size:0.85rem;color:var(--gray-400);line-height:1.6;">
+                Browsers block 3D file loading when opened directly. To view models, run a local server:<br><br>
+                <code style="background:var(--black-soft);padding:10px 14px;border-radius:6px;display:block;color:var(--gold);font-family:monospace;font-size:0.8rem;">
+                  python -m http.server 8000
+                </code><br>
+                Then visit <span style="color:var(--gold)">http://localhost:8000</span>
+              </div>
+            </div>
+          `;
+        }
+      );
+    }
+
+    function closeViewer() {
+      document.getElementById('viewerModal').style.display = 'none';
+      if (viewerAnimId) cancelAnimationFrame(viewerAnimId);
+      viewerAnimId = null;
+    }
+
+    // ===================== INIT =====================
+    renderPresses();
+    renderWash();
+    renderChill();
+    renderConsumables();
+    updateTotal();
+
+    window.addEventListener('resize', () => {
+      if (viewerCamera && viewerRenderer) {
+        viewerCamera.aspect = window.innerWidth / window.innerHeight;
+        viewerCamera.updateProjectionMatrix();
+        viewerRenderer.setSize(window.innerWidth, window.innerHeight);
+      }
+    });
+  </script>
 </body>
 </html>
